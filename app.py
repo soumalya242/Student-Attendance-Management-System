@@ -137,5 +137,42 @@ def add_student():
 
 
 
+
+
+@app.route("/delete_student/<int:student_id>", methods=["POST"])
+def delete_student(student_id):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    try:
+        # Delete the student's attendance records first
+        cursor.execute(
+            "DELETE FROM attendance WHERE student_id = %s",
+            (student_id,)
+        )
+
+        # Now delete the student
+        cursor.execute(
+            "DELETE FROM students WHERE id = %s",
+            (student_id,)
+        )
+
+        conn.commit()
+        flash("Student deleted successfully!", "success")
+
+    except mysql.connector.Error as err:
+        conn.rollback()
+        flash("Could not delete student: " + str(err), "error")
+
+    finally:
+        cursor.close()
+        conn.close()
+
+    return redirect("/students")
+
+
+
+
+
 if __name__ == "__main__":
     app.run(debug=True)
