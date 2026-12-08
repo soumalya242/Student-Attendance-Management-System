@@ -1,16 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student List</title>
-    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.png') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>document.documentElement.classList.add("js");</script>
 </head>
-
 <body>
-
     <header class="navbar">
         <div class="brand">
             <span class="brand-icon">🎓</span>
@@ -22,8 +20,7 @@
             <a class="active" href="/students">♟ Students</a>
             <a href="/attendance">▦ Attendance</a>
             <a href="/attendance_records">▤ Records</a>
-            <a href="/add">♟ Add Student</a>
-        </nav>
+            <a href="/add">＋ Add Student</a>
         </nav>
     </header>
 
@@ -31,6 +28,7 @@
 
         <section class="page-header">
             <div>
+                <p class="eyebrow">Students</p>
                 <h1>Registered Students</h1>
                 <p>All students currently registered in the system.</p>
             </div>
@@ -60,9 +58,11 @@
                             <td data-label="Department">
                                 <span class="badge">{{ student.department }}</span>
                             </td>
-                            <td>
+                            <td data-label="Actions">
                                 <button type="button" class="delete-button"
-                                    onclick="openDeletePopup('{{ student.id }}', '{{ student.name|e }}')">
+                                    data-id="{{ student.id }}"
+                                    data-name="{{ student.name }}"
+                                    onclick="openDeletePopup(this.dataset.id, this.dataset.name)">
                                     Delete
                                 </button>
                             </td>
@@ -72,42 +72,87 @@
                             <td colspan="5" class="empty-state">
                                 <div class="empty-icon">🎓</div>
                                 <p>No students registered yet.</p>
+                                <a class="card-button blue-button" href="/add">+ Add Student</a>
                             </td>
                         </tr>
                         {% endfor %}
                     </tbody>
-
-
-                    <!-- Delete Confirmation Popup -->
-                    <div id="deletePopup" class="popup-overlay">
-                        <div class="popup-box">
-                            <h2>Confirm Delete</h2>
-
-                            <p id="deleteMessage">
-                                Are you sure you want to delete this student?
-                            </p>
-
-                            <form id="deleteForm" method="POST">
-                                <button type="button" class="cancel-button" onclick="closeDeletePopup()">
-                                    Cancel
-                                </button>
-
-                                <button type="submit" class="confirm-delete-button">
-                                    Yes, Delete
-                                </button>
-                            </form>
-                        </div>
-                    </div>
                 </table>
             </div>
         </section>
 
     </main>
 
-    <footer class="footer">
-        <span>© 2026 Student Attendance Management System</span>
-        <span>Simple&nbsp; • &nbsp;Reliable&nbsp; • &nbsp;Efficient</span>
+    <!-- Delete Confirmation Popup -->
+    <div id="deletePopup" class="popup-overlay">
+        <div class="popup-box">
+            <h2>Confirm Delete</h2>
+
+            <p id="deleteMessage">
+                Are you sure you want to delete this student?
+            </p>
+
+            <form id="deleteForm" method="POST">
+                <button type="button" class="cancel-button" onclick="closeDeletePopup()">
+                    Cancel
+                </button>
+
+                <button type="submit" class="confirm-delete-button">
+                    Yes, Delete
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="footer-brand">
+                <div class="brand">
+                    <span class="brand-icon">🎓</span>
+                    <span>Student Attendance System</span>
+                </div>
+                <p>Simple, reliable and efficient attendance management.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigate</h4>
+                <a href="/">Home</a>
+                <a href="/students">Students</a>
+                <a href="/attendance">Attendance</a>
+                <a href="/attendance_records">Records</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick actions</h4>
+                <a href="/add">Add a student</a>
+                <a href="/attendance">Mark attendance today</a>
+            </div>
+        </div>
+
+        <div class="site-footer-bottom">
+            <span>© 2026 Student Attendance Management System</span>
+            <span>Simple • Reliable • Efficient</span>
+        </div>
     </footer>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+    <div class="toast {{ category }}">
+        <span>{{ message }}</span>
+        <button type="button" class="toast-close" onclick="this.parentElement.remove()">×</button>
+    </div>
+    {% endfor %}
+    {% endwith %}
+
+    <script>
+        document.querySelectorAll(".toast").forEach(function (toast) {
+            setTimeout(function () {
+                toast.style.transition = "opacity 0.4s ease";
+                toast.style.opacity = "0";
+                setTimeout(function () { toast.remove(); }, 400);
+            }, 4000);
+        });
+    </script>
 
     <script>
         function openDeletePopup(studentId, studentName) {
@@ -125,5 +170,4 @@
         }
     </script>
 </body>
-
 </html>

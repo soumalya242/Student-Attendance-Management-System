@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Student</title>
-    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.png') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-
     <header class="navbar">
         <div class="brand">
             <span class="brand-icon">🎓</span>
@@ -20,8 +20,7 @@
             <a href="/students">♟ Students</a>
             <a href="/attendance">▦ Attendance</a>
             <a href="/attendance_records">▤ Records</a>
-            <a class="active" href="/add">♟ Add Student</a>
-      </nav>
+            <a class="active" href="/add">＋ Add Student</a>
         </nav>
     </header>
 
@@ -29,6 +28,7 @@
 
         <section class="page-header centered">
             <div>
+                <p class="eyebrow">New student</p>
                 <h1>Register New Student</h1>
                 <p>Fill in the details below to add a student to the system.</p>
             </div>
@@ -62,10 +62,54 @@
 
     </main>
 
-    <footer class="footer">
-        <span>© 2026 Student Attendance Management System</span>
-        <span>Simple&nbsp; • &nbsp;Reliable&nbsp; • &nbsp;Efficient</span>
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="footer-brand">
+                <div class="brand">
+                    <span class="brand-icon">🎓</span>
+                    <span>Student Attendance System</span>
+                </div>
+                <p>Simple, reliable and efficient attendance management.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigate</h4>
+                <a href="/">Home</a>
+                <a href="/students">Students</a>
+                <a href="/attendance">Attendance</a>
+                <a href="/attendance_records">Records</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick actions</h4>
+                <a href="/add">Add a student</a>
+                <a href="/attendance">Mark attendance today</a>
+            </div>
+        </div>
+
+        <div class="site-footer-bottom">
+            <span>© 2026 Student Attendance Management System</span>
+            <span>Simple • Reliable • Efficient</span>
+        </div>
     </footer>
 
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+    <div class="toast {{ category }}">
+        <span>{{ message }}</span>
+        <button type="button" class="toast-close" onclick="this.parentElement.remove()">×</button>
+    </div>
+    {% endfor %}
+    {% endwith %}
+
+    <script>
+        document.querySelectorAll(".toast").forEach(function (toast) {
+            setTimeout(function () {
+                toast.style.transition = "opacity 0.4s ease";
+                toast.style.opacity = "0";
+                setTimeout(function () { toast.remove(); }, 400);
+            }, 4000);
+        });
+    </script>
 </body>
 </html>

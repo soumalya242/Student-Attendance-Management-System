@@ -4,8 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Student Attendance Management System</title>
-     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.png') }}">
-    <link rel="stylesheet"href="{{ url_for('static', filename='style.css') }}"/>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <script>
+      /* lets the CSS know JavaScript works, so the fade-in effect is safe to use */
+      document.documentElement.classList.add("js");
+    </script>
   </head>
   <body>
     <header class="navbar">
@@ -19,68 +23,172 @@
         <a href="/students">♟ Students</a>
         <a href="/attendance">▦ Attendance</a>
         <a href="/attendance_records">▤ Records</a>
-        <a href="/add">♟ Add Student</a>
+        <a href="/add">＋ Add Student</a>
       </nav>
     </header>
 
-    <main class="dashboard">
-      <section class="welcome">
-        <div class="welcome-icon">📋</div>
-        <div class="welcome-text">
-          <h2>Welcome to</h2>
-          <h1>Student Attendance Management System</h1>
-          <p>
-            Easily manage student information, mark attendance, and view records
-            all in one place.
-          </p>
+    <main class="home">
+      <!-- ===== HERO ===== -->
+      <section class="home-hero">
+        <p class="eyebrow reveal">Student Attendance Management System</p>
+        <h1 class="reveal" style="--d: 0.08s">
+          Attendance,<br />
+          <span class="gradient-text">made simple.</span>
+        </h1>
+        <p class="hero-sub reveal" style="--d: 0.16s">
+          Manage students, mark attendance and review records, all in one
+          place.
+        </p>
+        <div class="hero-actions reveal" style="--d: 0.24s">
+          <a class="pill-button pill-primary" href="/attendance">Mark Attendance</a>
+          <a class="pill-button pill-outline" href="/students">View Students</a>
         </div>
       </section>
 
-      <section class="dashboard-cards">
-        <article class="dashboard-card">
-          <div class="card-icon blue">♟</div>
-          <h2>View All Students</h2>
-          <p>See the list of all registered students in the system.</p>
-          <a class="card-button blue-button" href="/students">
-            View Students →
-          </a>
-        </article>
+      <!-- ===== QUICK ACTIONS ===== -->
+      <section class="home-section">
+        <div class="section-head reveal">
+          <p class="eyebrow">Manage</p>
+          <h2>Everything you need.</h2>
+        </div>
 
-        <article class="dashboard-card">
-          <div class="card-icon green">▦</div>
-          <h2>Mark Attendance</h2>
-          <p>Record whether students are present or absent for today.</p>
-          <a class="card-button green-button" href="/attendance">
-            Mark Attendance →
-          </a>
-        </article>
+        <div class="tile-grid">
+          <article class="home-tile tile-blue reveal">
+            <div class="tile-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>View All Students</h3>
+            <p>See the list of all registered students in the system.</p>
+            <a class="tile-link" href="/students">View students <span>›</span></a>
+          </article>
 
-        <article class="dashboard-card">
-          <div class="card-icon purple">▤</div>
-          <h2>View Attendance Records</h2>
-          <p>Check the complete attendance history of all students.</p>
-          <a class="card-button purple-button" href="/attendance_records">
-            View Records →
-          </a>
-        </article>
+          <article class="home-tile tile-green reveal" style="--d: 0.08s">
+            <div class="tile-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+            </div>
+            <h3>Mark Attendance</h3>
+            <p>Record whether students are present or absent for today.</p>
+            <a class="tile-link" href="/attendance">Mark attendance <span>›</span></a>
+          </article>
 
-        <article class="dashboard-card">
-          <div class="card-icon orange">＋</div>
-          <h2>Add New Student</h2>
-          <p>
-            Register a new student by entering their name, roll number and
-            department.
-          </p>
-          <a class="card-button orange-button" href="/add">
-            Add Student →
-          </a>
-        </article>
+          <article class="home-tile tile-purple reveal">
+            <div class="tile-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>
+            </div>
+            <h3>Attendance Records</h3>
+            <p>Check the complete attendance history of all students.</p>
+            <a class="tile-link" href="/attendance_records">View records <span>›</span></a>
+          </article>
+
+          <article class="home-tile tile-orange reveal" style="--d: 0.08s">
+            <div class="tile-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+            </div>
+            <h3>Add New Student</h3>
+            <p>Register a new student with their name, roll number and department.</p>
+            <a class="tile-link" href="/add">Add student <span>›</span></a>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== HOW IT WORKS ===== -->
+      <section class="home-section home-steps">
+        <div class="section-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2>Three simple steps.</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step reveal">
+            <span class="step-number">1</span>
+            <h3>Add students</h3>
+            <p>Register each student once with a name, roll number and department.</p>
+          </div>
+          <div class="step reveal" style="--d: 0.08s">
+            <span class="step-number">2</span>
+            <h3>Mark attendance</h3>
+            <p>Choose a student and mark Present or Absent. Duplicates for the same day are blocked.</p>
+          </div>
+          <div class="step reveal" style="--d: 0.16s">
+            <span class="step-number">3</span>
+            <h3>Review records</h3>
+            <p>Open the full history any time and see every record in one clean table.</p>
+          </div>
+        </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <span>© 2026 Student Attendance Management System</span>
-      <span>Simple&nbsp; • &nbsp;Reliable&nbsp; • &nbsp;Efficient</span>
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-icon">🎓</span>
+            <span>Student Attendance System</span>
+          </div>
+          <p>Simple, reliable and efficient attendance management.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <a href="/">Home</a>
+          <a href="/students">Students</a>
+          <a href="/attendance">Attendance</a>
+          <a href="/attendance_records">Records</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick actions</h4>
+          <a href="/add">Add a student</a>
+          <a href="/attendance">Mark attendance today</a>
+        </div>
+      </div>
+
+      <div class="site-footer-bottom">
+        <span>© 2026 Student Attendance Management System</span>
+        <span>Simple • Reliable • Efficient</span>
+      </div>
     </footer>
+
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+    <div class="toast {{ category }}">
+        <span>{{ message }}</span>
+        <button type="button" class="toast-close" onclick="this.parentElement.remove()">×</button>
+    </div>
+    {% endfor %}
+    {% endwith %}
+
+    
+    <script>
+        document.querySelectorAll(".toast").forEach(function (toast) {
+            setTimeout(function () {
+                toast.style.transition = "opacity 0.4s ease";
+                toast.style.opacity = "0";
+                setTimeout(function () { toast.remove(); }, 400);
+            }, 4000);
+        });
+    </script>
+
+    <script>
+      /* fade sections in as they scroll into view */
+      (function () {
+        var items = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window)) {
+          items.forEach(function (el) { el.classList.add("visible"); });
+          return;
+        }
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        items.forEach(function (el) { observer.observe(el); });
+      })();
+    </script>
   </body>
 </html>
